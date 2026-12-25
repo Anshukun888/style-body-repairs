@@ -1,0 +1,4 @@
+3D car: base model by Guido Odendahl, scene version by Eric Chadwick, from Khronos glTF Sample Assets (ToyCar), CC0 1.0 public domain. Changed for this page.
+The white spray booth and all car pictures were made for this page in Blender.
+Fonts: Instrument Serif, Pinyon Script, Manrope, SIL Open Font License 1.1
+Map: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
