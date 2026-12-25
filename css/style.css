@@ -228,3 +228,5 @@ h3{font-size:clamp(23px,1.9vw,28px)}
 @media(max-width:900px){.frame{display:block;order:-1;height:62vw;min-height:0;max-height:420px;margin-inline:calc(-1*var(--pad));border-radius:0}.svc img{display:none}.svc>li{display:block;padding:0;border-top:1px solid rgba(255,255,255,.28)}#services{padding-top:0;padding-bottom:44px}.jobs{flex-direction:row}.jobs button{flex:1;min-height:52px;font-size:21px;border-bottom:1px solid var(--rule)}}
 @media(min-width:901px){.q-card{display:flex;flex-direction:column;min-height:590px}.q-card>.q-send{margin-top:auto;padding-top:24px}.q-nav{margin-top:0}}
 @media(min-width:1100px){.dmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}.q-card .dmg .spot,.q-card .dmg #spots{margin:0}.q-card .dmg #spots span{padding:6px 10px}}
+/* phones and tablets: the service photo stays under the header while the list scrolls, so each tap shows its picture */
+@media(max-width:900px){.sg{display:flex;flex-direction:column;align-items:stretch;gap:26px}.frame{position:sticky;top:62px;z-index:3;isolation:isolate;flex:none;height:min(62vw,38svh)}}

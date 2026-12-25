@@ -37,9 +37,9 @@ if (root.classList.contains('live')) {
   const still = () => { root.classList.remove('live'); $('stage').classList.remove('ready'); paint(); };
   /* one picture of the booth, plus a smaller picture of the car for each stage of the repair. p = stage, from hero.py */
   const cv = $('view'), g = cv.getContext('2d'), P = [0, .29, .32, .35, .38, .41, .45, .49, .52, .57, .615, .64, .665, .69, .715, .75, .785, .82, .88];
-  const SET = { d: { w: 1920, h: 1080, box: [.23, .55, .77, 1], at: [.44, .76] }, m: { w: 900, h: 1560, box: [.12, .53, .86, .78], at: [.45, .63] } };
-  /* camera: how far in, and where the car sits on the screen */
-  const CAM = { d: [[0, 1, 0, 0], [.1, 1, 0, 0], [.24, 1.42, .60, .66], [.76, 1.42, .60, .66], [.92, 1.12, .54, .74], [1, 1.12, .54, .74]], m: [[0, 1, 0, 0], [.1, 1, 0, 0], [.24, 1.14, .47, .60], [.76, 1.14, .47, .60], [.92, 1, .48, .60], [1, 1, .48, .60]] };
+  const SET = { d: { w: 1920, h: 1080, box: [.23, .55, .77, 1], at: [.495, .767], car: [.5, .325], fit: [.84, .52] }, m: { w: 900, h: 1560, box: [.12, .53, .86, .78], at: [.49, .63], car: [.63, .145], fit: [.9, .5] } };
+  /* camera: how far in, and where the middle of the car sits on the screen. car = its size in the picture, fit = the most of the screen it may fill, so it is never cut off */
+  const CAM = { d: [[0, 1, 0, 0], [.1, 1, 0, 0], [.24, 1.3, .5, .62], [.76, 1.3, .5, .62], [.92, 1.2, .5, .64], [1, 1.2, .5, .64]], m: [[0, 1, 0, 0], [.1, 1, 0, 0], [.24, 1.14, .5, .60], [.76, 1.14, .5, .60], [.92, 1.06, .5, .60], [1, 1.06, .5, .60]] };
   let key = '', plate, cars = [], shown = progress(), raf = 0, seen = true;
   const pic = src => new Promise((ok, no) => { const m = new Image(); m.onload = () => (m.decode ? m.decode().catch(() => {}) : Promise.resolve()).then(() => ok(m)); m.onerror = no; m.src = src; });
   const load = () => { const k = innerWidth > innerHeight ? 'd' : 'm'; if (k === key) return; key = k; plate = null; cars = [];
@@ -47,7 +47,8 @@ if (root.classList.contains('live')) {
       const list = [...P.keys()].slice(1).sort((a, b) => a % 3 - b % 3); let q = Promise.resolve();
       for (const i of list) q = q.then(() => key === k && pic(`assets/images/hero/booth-${k}-${i}.webp`).then(c => { cars[i] = c; draw(); }, () => {})); }, still); };
   const cam = p => { const c = CAM[key]; let i = 1; while (i < c.length - 1 && p > c[i][0]) i++; const a = c[i - 1], b = c[i], x = clamp((p - a[0]) / (b[0] - a[0])), t = x * x * (3 - 2 * x), W = cv.width, H = cv.height, S = SET[key], cover = Math.max(W / S.w, H / S.h);
-    const spot = v => { const w = S.w * cover * v[1], h = S.h * cover * v[1]; let X = (W - w) / 2, Y = H - h; if (v[2]) { X = v[2] * W - S.at[0] * w; Y = v[3] * H - S.at[1] * h; } return [Math.min(0, Math.max(W - w, X)), Math.min(0, Math.max(H - h, Y)), w, h]; };
+    const most = Math.max(1, Math.min(S.fit[0] * W / (S.car[0] * S.w * cover), S.fit[1] * H / (S.car[1] * S.h * cover)));
+    const spot = v => { const z = Math.min(v[1], most), w = S.w * cover * z, h = S.h * cover * z; let X = (W - w) / 2, Y = H - h; if (v[2]) { X = v[2] * W - S.at[0] * w; Y = v[3] * H - S.at[1] * h; } return [Math.min(0, Math.max(W - w, X)), Math.min(0, Math.max(H - h, Y)), w, h]; };
     const m = spot(a), n = spot(b); return m.map((v, k) => v + (n[k] - v) * t); };
   const draw = () => { if (!plate || !cv.width) return; const p = shown, [x, y, w, h] = cam(p), B = SET[key].box; g.globalAlpha = 1; g.imageSmoothingQuality = 'high'; g.drawImage(plate, x, y, w, h);
     const put = (i, a) => { if (!i || a <= 0) return; let k = i; while (k > 0 && !cars[k]) k--; if (!k) return; g.globalAlpha = a; g.drawImage(cars[k], x + B[0] * w, y + B[1] * h, (B[2] - B[0]) * w, (B[3] - B[1]) * h); };
