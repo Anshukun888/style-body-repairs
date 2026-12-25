@@ -7,10 +7,10 @@
 <meta name="description" content="Panel beating, bumper repair and spray painting at 17 Windale St, Dandenong. Rated 5.0 from 308 Google reviews. Call 0422 457 912 or send photos for a quote.">
 <meta property="og:title" content="Style Body Repairs, Dandenong"><meta property="og:description" content="Panel beating, bumper repair and spray painting. Send photos for a quote."><meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoBodyShop","name":"Style Body Repairs","telephone":"+61422457912","address":{"@type":"PostalAddress","streetAddress":"17 Windale St","addressLocality":"Dandenong","addressRegion":"VIC","postalCode":"3175","addressCountry":"AU"},"geo":{"@type":"GeoCoordinates","latitude":-37.9968344,"longitude":145.2262444},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"14:00"}],"sameAs":["https://www.facebook.com/stylebodyrepairs/"]}</script>
-<meta name="theme-color" content="#e4e8ee">
+<meta name="theme-color" content="#f6f8fa">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://www.stylebodyrepairs.com.au/">
-<meta property="og:url" content="https://www.stylebodyrepairs.com.au/"><meta property="og:image" content="https://www.stylebodyrepairs.com.au/assets/images/hero/booth-s4.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://style-body-repairs.vercel.app/">
+<meta property="og:url" content="https://style-body-repairs.vercel.app/"><meta property="og:image" content="https://style-body-repairs.vercel.app/assets/images/hero/booth-s4.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/script.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -66,81 +66,87 @@
   </div>
 </section>
 
-<section id="services" class="sec"><div class="wrap">
-  <div class="sg"><div><p class="kicker">Services</p><h2>What we fix</h2><p>Not sure which one you need? Send photos and ask.</p>
+<section id="services" class="sec"><div class="wrap sg">
+  <div><h2>What we fix</h2>
   <ul class="svc" id="svc">
-    <li><img src="assets/images/services/svc-1.webp" width="1200" height="1000" loading="lazy" alt="A crushed front guard on our red car"><h3>Panel beating</h3><p>Bent and pushed-in panels are worked back into shape, or replaced if they can’t be saved. Doors, guards, bonnets and boots.</p><a href="#quote" data-job="Panel beating">Get a panel quote</a></li>
-    <li><img src="assets/images/services/svc-2.webp" width="1200" height="1000" loading="lazy" alt="A bent front bumper hanging at one end"><h3>Bumper repair</h3><p>Cracked, scraped or hanging loose, front or back. It’s one of the jobs our Google reviews mention most.</p><a href="#quote" data-job="Bumper repair">Get a bumper quote</a></li>
-    <li><img src="assets/images/services/svc-3.webp" width="1200" height="1000" loading="lazy" alt="Fresh red paint going over grey primer"><h3>Spray painting</h3><p>We prime the repair, paint it, then blend the colour into the panels around it so the join is hard to see.</p><a href="#quote" data-job="Spray painting">Get a paint quote</a></li>
-    <li><img src="assets/images/services/svc-4.webp" width="1200" height="1000" loading="lazy" alt="Deep scratches along a car door"><h3>Dents and scratches</h3><p>Car park dings, trolley dents and key marks. The small stuff that bugs you every time you walk up to your car.</p><a href="#quote" data-job="Dents and scratches">Get a dent quote</a></li>
-    <li><img src="assets/images/services/svc-5.webp" width="1200" height="1000" loading="lazy" alt="The whole car with front corner damage"><h3>Insurance claims</h3><p>10 of our Google reviews mention insurance claims. Have your claim number ready, then call us before you book.</p><a href="#quote" data-job="Insurance claims">Ask about your claim</a></li>
+    <li class="on"><h3><button type="button" aria-expanded="true" aria-controls="sv0">Panel beating</button></h3><div class="svb" id="sv0"><div><p>Bent and pushed-in panels worked back into shape, or replaced if they can’t be saved.</p><a href="#quote" data-job="Panel beating">Get a quote</a></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="sv1">Bumper repair</button></h3><div class="svb" id="sv1"><div><p>Cracked, scraped or hanging loose, front or back.</p><a href="#quote" data-job="Bumper repair">Get a quote</a></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="sv2">Spray painting</button></h3><div class="svb" id="sv2"><div><p>Primed, painted, then blended into the panels around it.</p><a href="#quote" data-job="Spray painting">Get a quote</a></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="sv3">Dents and scratches</button></h3><div class="svb" id="sv3"><div><p>Car park dings, trolley dents and key marks.</p><a href="#quote" data-job="Dents and scratches">Get a quote</a></div></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="sv4">Insurance claims</button></h3><div class="svb" id="sv4"><div><p>Have your claim number ready and call us before you book.</p><a href="#quote" data-job="Insurance claims">Get a quote</a></div></div></li>
   </ul></div>
-  <div class="frame" id="frame" aria-hidden="true"><img src="assets/images/services/svc-1.webp" alt="" loading="lazy" class=on><img src="assets/images/services/svc-2.webp" alt="" loading="lazy"><img src="assets/images/services/svc-3.webp" alt="" loading="lazy"><img src="assets/images/services/svc-4.webp" alt="" loading="lazy"><img src="assets/images/services/svc-5.webp" alt="" loading="lazy"></div></div>
+  <div class="frame" id="frame"><img src="assets/images/services/svc-1.webp" width="1200" height="1000" alt="A crushed front guard on our red car" loading="lazy" class=on><img src="assets/images/services/svc-2.webp" width="1200" height="1000" alt="A bent front bumper hanging at one end" loading="lazy"><img src="assets/images/services/svc-3.webp" width="1200" height="1000" alt="Fresh red paint going over grey primer" loading="lazy"><img src="assets/images/services/svc-4.webp" width="1200" height="1000" alt="Deep scratches along a car door" loading="lazy"><img src="assets/images/services/svc-5.webp" width="1200" height="1000" alt="The whole car with front corner damage" loading="lazy"></div>
 </div></section>
 
-<section id="why" class="sec"><div class="wrap wy">
-  <img src="assets/images/hero/booth-why.webp" width="1100" height="1122" loading="lazy" alt="The finished red car in a white spray booth">
-  <div><p class="kicker">Why us</p><h2>Why choose us?</h2>
-  <ul>
-    <li><h3>You deal with the owner</h3><p>Asad explains the job and what your car needs.</p></li>
-    <li><h3>Finished on time</h3><p>Six of our Google reviews mention it.</p></li>
-    <li><h3>Fair prices</h3><p>Send photos and get a quote before you book.</p></li>
-    <li><h3>Work people are happy with</h3><p>304 of our 308 Google reviews are five-star.</p></li>
-  </ul></div>
-</div></section>
+<section id="why">
+  <div class="booth"><div class="bay" id="booth">
+    <img class="plate" src="assets/images/colours/booth.webp" width="2000" height="960" loading="lazy" alt="The finished car in a white spray booth">
+    <div class="coat" id="coat" aria-hidden="true"></div></div>
+    <div class="wrap booth-t"><h2>What colour is yours?</h2></div>
+    <div class="paints" id="paints" role="group" aria-label="Choose a paint colour"><button type="button" data-c="red" style="--c:#8f0f22" aria-pressed="true" aria-label="Red" title="Red"></button><button type="button" data-c="white" style="--c:#f4f3ef" aria-pressed="false" aria-label="White" title="White"></button><button type="button" data-c="black" style="--c:#141416" aria-pressed="false" aria-label="Black" title="Black"></button><button type="button" data-c="silver" style="--c:#b9bcc1" aria-pressed="false" aria-label="Silver" title="Silver"></button><button type="button" data-c="grey" style="--c:#4a4e55" aria-pressed="false" aria-label="Grey" title="Grey"></button><button type="button" data-c="blue" style="--c:#1f3b86" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" data-c="green" style="--c:#11543a" aria-pressed="false" aria-label="Green" title="Green"></button><button type="button" data-c="yellow" style="--c:#e3a61c" aria-pressed="false" aria-label="Yellow" title="Yellow"></button></div>
+  </div>
+  <div class="wrap whys">
+    <h2>Why choose us?</h2>
+    <ul>
+      <li><h3>You deal with the owner</h3><p>Asad explains the job and what your car needs.</p></li>
+      <li><h3>Finished on time</h3><p>Six of our Google reviews mention it.</p></li>
+      <li><h3>Fair prices</h3><p>Send photos and get a quote before you book.</p></li>
+      <li><h3>Work people are happy with</h3><p>304 of our 308 Google reviews are five-star.</p></li>
+    </ul>
+  </div>
+</section>
 
 <section id="quote" class="sec"><div class="wrap q">
   <div class="q-intro">
-    <p class="kicker">Free photo quote</p>
+    
     <h2>Send photos for a quote</h2>
-    <p>Show us the damage and tell us what happened. Some damage hides behind the panel, so we may need to see the car before giving a final price.</p>
-    <ol class="tips">
-      <li><span>1</span><div><b>The whole car</b>Step back so the car fits in the photo.</div></li>
-      <li><span>2</span><div><b>Close to the damage</b>Fill the photo with the damaged part.</div></li>
-      <li><span>3</span><div><b>From the side</b>A low side angle shows dents best.</div></li>
-    </ol>
-    <div class="q-talk"><p><b>Rather talk it through?</b>Call, text or WhatsApp 0422 457 912.</p>
-      <div class="two"><a class="btn lite" href="tel:+61422457912">Call now</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/61422457912?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20my%20car."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a></div></div>
+    <p>Four quick steps. Some damage hides behind the panel, so we may need to see the car before giving a final price.</p>
+    <ul class="tips">
+      <li><b>The whole car.</b> Step back so it fits in the photo.</li>
+      <li><b>Close to the damage.</b> Fill the photo with it.</li>
+      <li><b>From the side.</b> A low angle shows dents best.</li>
+    </ul>
+    <p class="q-talk">Rather talk? Call <a href="tel:+61422457912">0422 457 912</a>.</p>
   </div>
   <form id="form" class="q-card" novalidate>
-    <div class="q-top"><ol class="q-steps" aria-hidden="true"><li class="on">Details</li><li>Car</li><li>Damage</li><li>Photos</li></ol><p class="must"><b class="req">*</b> Required</p></div>
-    <div class="grp" data-step="0"><h3 class="grp-t"><span>01</span>Your details</h3>
+    <div class="q-top"><ol class="q-steps" id="q-steps" aria-hidden="true"><li class="on">You</li><li>Car</li><li>Damage</li><li>Photos</li></ol><p class="must"><b class="req">*</b> Required</p></div>
+    <div class="grp" data-step="0"><h3 class="grp-t" tabindex="-1">Your details</h3>
       <div class="g2">
     <div><label for="f-name">Name <b class="req" aria-hidden="true">*</b></label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
     <div><label for="f-mobile">Mobile <b class="req" aria-hidden="true">*</b></label><input id="f-mobile" name="mobile" type="tel" autocomplete="tel" required aria-describedby="e-mobile"><p class="err" id="e-mobile"></p></div>
     <div class="full"><label for="f-email">Email <b class="req" aria-hidden="true">*</b></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       </div></div>
-    <div class="grp" data-step="1"><h3 class="grp-t"><span>02</span>Your car</h3>
+    <div class="grp" data-step="1"><h3 class="grp-t" tabindex="-1">Your car</h3>
     <div class="cars">
 <div class="pick"><label for="f-make">Car make <b class="req" aria-hidden="true">*</b></label><input id="f-make" name="make" type="text" role="combobox" aria-expanded="false" aria-controls="l-make" aria-autocomplete="list" autocomplete="off" placeholder="Type T for Toyota" required aria-describedby="e-make"><ul id="l-make" role="listbox" aria-label="Car makes" hidden></ul><p class="err" id="e-make"></p></div>
 <div class="pick"><label for="f-model">Model <b class="req" aria-hidden="true">*</b></label><input id="f-model" name="model" type="text" role="combobox" aria-expanded="false" aria-controls="l-model" aria-autocomplete="list" autocomplete="off" placeholder="For example: Corolla" required aria-describedby="e-model"><ul id="l-model" role="listbox" aria-label="Models" hidden></ul><p class="err" id="e-model"></p></div>
 <div><label for="f-year">Year <b class="req" aria-hidden="true">*</b></label><select id="f-year" name="year" required aria-describedby="e-year"><option value="">Choose</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>Before 1960</option></select><p class="err" id="e-year"></p></div>
 </div>
     </div>
-    <div class="grp" data-step="2"><h3 class="grp-t"><span>03</span>The damage</h3>
+    <div class="grp" data-step="2"><h3 class="grp-t" tabindex="-1">The damage</h3>
     <fieldset><legend class="lab">Where is the damage? <b class="req" aria-hidden="true">*</b> <span class="hint">Tap the car or pick from the list</span></legend>
-<div class="spot"><img src="assets/images/quote/car-top.webp" width="1230" height="620" alt="" loading="lazy"><svg id="spot" viewBox="0 0 1230 620" aria-hidden="true"><rect data-i="0" x="38" y="30" width="42" height="560" rx="14"/><rect data-i="1" x="82" y="110" width="240" height="400" rx="14"/><rect data-i="2" x="442" y="143" width="322" height="332" rx="14"/><rect data-i="3" x="892" y="110" width="250" height="400" rx="14"/><rect data-i="4" x="1144" y="30" width="44" height="560" rx="14"/><rect data-i="5" x="82" y="35" width="288" height="73" rx="14"/><rect data-i="6" x="374" y="35" width="232" height="103" rx="14"/><rect data-i="7" x="612" y="35" width="250" height="103" rx="14"/><rect data-i="8" x="868" y="34" width="272" height="66" rx="14"/><rect data-i="9" x="82" y="512" width="288" height="73" rx="14"/><rect data-i="10" x="374" y="482" width="232" height="103" rx="14"/><rect data-i="11" x="612" y="482" width="250" height="103" rx="14"/><rect data-i="12" x="868" y="520" width="272" height="66" rx="14"/></svg><i>Front</i><i>Back</i></div>
-<div class="chips" id="spots"><label><input type="checkbox" id="f-spot0" name="damage" value="Front bumper"><span>Front bumper</span></label><label><input type="checkbox" id="f-spot1" name="damage" value="Bonnet"><span>Bonnet</span></label><label><input type="checkbox" id="f-spot2" name="damage" value="Roof"><span>Roof</span></label><label><input type="checkbox" id="f-spot3" name="damage" value="Boot"><span>Boot</span></label><label><input type="checkbox" id="f-spot4" name="damage" value="Rear bumper"><span>Rear bumper</span></label><label><input type="checkbox" id="f-spot5" name="damage" value="Driver front guard"><span>Driver front guard</span></label><label><input type="checkbox" id="f-spot6" name="damage" value="Driver front door"><span>Driver front door</span></label><label><input type="checkbox" id="f-spot7" name="damage" value="Driver rear door"><span>Driver rear door</span></label><label><input type="checkbox" id="f-spot8" name="damage" value="Driver rear guard"><span>Driver rear guard</span></label><label><input type="checkbox" id="f-spot9" name="damage" value="Passenger front guard"><span>Passenger front guard</span></label><label><input type="checkbox" id="f-spot10" name="damage" value="Passenger front door"><span>Passenger front door</span></label><label><input type="checkbox" id="f-spot11" name="damage" value="Passenger rear door"><span>Passenger rear door</span></label><label><input type="checkbox" id="f-spot12" name="damage" value="Passenger rear guard"><span>Passenger rear guard</span></label></div><p class="err" id="e-damage" role="alert"></p></fieldset>
+<div class="dmg"><div class="spot"><img src="assets/images/quote/car-top.webp" width="1230" height="620" alt="" loading="lazy"><svg id="spot" viewBox="0 0 1230 620" aria-hidden="true"><rect data-i="0" x="38" y="30" width="42" height="560" rx="14"/><rect data-i="1" x="82" y="110" width="240" height="400" rx="14"/><rect data-i="2" x="442" y="143" width="322" height="332" rx="14"/><rect data-i="3" x="892" y="110" width="250" height="400" rx="14"/><rect data-i="4" x="1144" y="30" width="44" height="560" rx="14"/><rect data-i="5" x="82" y="35" width="288" height="73" rx="14"/><rect data-i="6" x="374" y="35" width="232" height="103" rx="14"/><rect data-i="7" x="612" y="35" width="250" height="103" rx="14"/><rect data-i="8" x="868" y="34" width="272" height="66" rx="14"/><rect data-i="9" x="82" y="512" width="288" height="73" rx="14"/><rect data-i="10" x="374" y="482" width="232" height="103" rx="14"/><rect data-i="11" x="612" y="482" width="250" height="103" rx="14"/><rect data-i="12" x="868" y="520" width="272" height="66" rx="14"/></svg><i>Front</i><i>Back</i></div>
+<div class="chips" id="spots"><label><input type="checkbox" id="f-spot0" name="damage" value="Front bumper"><span>Front bumper</span></label><label><input type="checkbox" id="f-spot1" name="damage" value="Bonnet"><span>Bonnet</span></label><label><input type="checkbox" id="f-spot2" name="damage" value="Roof"><span>Roof</span></label><label><input type="checkbox" id="f-spot3" name="damage" value="Boot"><span>Boot</span></label><label><input type="checkbox" id="f-spot4" name="damage" value="Rear bumper"><span>Rear bumper</span></label><label><input type="checkbox" id="f-spot5" name="damage" value="Driver front guard"><span>Driver front guard</span></label><label><input type="checkbox" id="f-spot6" name="damage" value="Driver front door"><span>Driver front door</span></label><label><input type="checkbox" id="f-spot7" name="damage" value="Driver rear door"><span>Driver rear door</span></label><label><input type="checkbox" id="f-spot8" name="damage" value="Driver rear guard"><span>Driver rear guard</span></label><label><input type="checkbox" id="f-spot9" name="damage" value="Passenger front guard"><span>Passenger front guard</span></label><label><input type="checkbox" id="f-spot10" name="damage" value="Passenger front door"><span>Passenger front door</span></label><label><input type="checkbox" id="f-spot11" name="damage" value="Passenger rear door"><span>Passenger rear door</span></label><label><input type="checkbox" id="f-spot12" name="damage" value="Passenger rear guard"><span>Passenger rear guard</span></label></div></div><p class="err" id="e-damage" role="alert"></p></fieldset>
       <div class="g2">
     <fieldset><legend class="lab">Can you drive it? <b class="req" aria-hidden="true">*</b></legend><div class="chips"><label><input type="radio" id="f-drive0" name="drive" value="Yes"><span>Yes</span></label><label><input type="radio" id="f-drive1" name="drive" value="No"><span>No</span></label></div><p class="err" id="e-drive" role="alert"></p></fieldset>
     <fieldset><legend class="lab">Insurance claim? <b class="req" aria-hidden="true">*</b></legend><div class="chips"><label><input type="radio" id="f-claim0" name="claim" value="Yes"><span>Yes</span></label><label><input type="radio" id="f-claim1" name="claim" value="No"><span>No</span></label><label><input type="radio" id="f-claim2" name="claim" value="Not sure"><span>Not sure</span></label></div><p class="err" id="e-claim" role="alert"></p></fieldset>
       </div>
-    <div><label for="f-what">What happened? <b class="req" aria-hidden="true">*</b></label><textarea id="f-what" name="what" required aria-describedby="e-what"></textarea><p class="err" id="e-what"></p></div>
     </div>
-    <div class="grp" data-step="3"><h3 class="grp-t"><span>04</span>Photos <span class="hint">Up to 6. They help us quote faster.</span></h3>
+    <div class="grp" data-step="3"><h3 class="grp-t" tabindex="-1">Photos and details</h3>
+    <div><label for="f-what">What happened? <b class="req" aria-hidden="true">*</b></label><textarea id="f-what" name="what" required aria-describedby="e-what"></textarea><p class="err" id="e-what"></p></div>
       <p class="sr" id="l-pics">Photos</p>
-      <div class="drop" id="drop"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><b>Add photos</b><span class="hint">Tap to choose, or drop them here. JPG or PNG is best.</span><input id="f-pics" type="file" accept="image/*" multiple aria-labelledby="l-pics" aria-describedby="e-pics"></div>
+      <div class="drop" id="drop"><svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><b>Add photos</b><span class="hint">Up to 6. Tap to choose, or drop them here.</span><input id="f-pics" type="file" accept="image/*" multiple aria-labelledby="l-pics" aria-describedby="e-pics"></div>
       <p class="err" id="e-pics" role="status"></p><ul class="pics" id="pics"></ul>
     </div>
-    <div class="q-send"><button class="btn send" type="submit">Send photos for a quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="hint privacy">We only use your details to quote and contact you about your car. <a href="privacy.html">Privacy</a></p></div>
+    <div class="q-nav"><button class="btn line" type="button" id="q-back" hidden>Back</button><button class="btn next" type="button" id="q-next" hidden>Next</button><button class="btn send" type="submit">Send for a quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div><p class="hint privacy">We only use your details to quote and contact you about your car. <a href="privacy.html">Privacy</a></p>
     <div id="done" role="status" tabindex="-1" hidden></div>
   </form>
 </div></section>
 
-<section id="work" class="sec"><div class="wrap">
-  <p class="kicker">Our work</p><h2>Before and after</h2>
-  <div class="jobs" id="jobs" role="group" aria-label="Choose a job"><button aria-pressed="true">Front bumper</button><button aria-pressed="false">Dented door</button><button aria-pressed="false">Paint job</button></div>
+<section id="work" class="sec"><div class="wrap wk">
+  <div><h2>Before and after</h2>
+  <div class="jobs" id="jobs" role="group" aria-label="Choose a job"><button aria-pressed="true">Front bumper</button><button aria-pressed="false">Scratched doors</button></div></div>
   <div class="ba" id="ba">
     <div class="aft"><p><b>After</b></p></div>
     <div class="bef"><p><b>Before</b></p></div>
@@ -150,9 +156,9 @@
 
 <section id="reviews" class="sec"><div class="wrap">
   <div class="rv"><div class="big" aria-hidden="true">5.0</div><div>
-    <p class="kicker">Reviews</p><h2>What our clients say</h2>
-    <p>That’s our Google rating from 308 reviews, as of December 2026.</p>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJqyrEl1UR1moRSzhfg4WmEvg">Read our reviews on Google</a></div></div>
+    <h2>What our clients say</h2>
+    <p>Our Google rating from 308 reviews, as of December 2026.</p>
+    </div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJqyrEl1UR1moRSzhfg4WmEvg">Read our reviews on Google</a></div>
   <div class="rs" id="rs" role="region" aria-roledescription="carousel" aria-label="Google reviews">
     <ul class="reel" id="reel" tabindex="0"></ul>
     <div class="ctl"><button class="btn line" id="r-prev" type="button">Previous</button><button class="btn line" id="r-next" type="button">Next</button><span id="r-at"></span></div>
@@ -160,7 +166,7 @@
 </div></section>
 
 <section id="help" class="sec"><div class="wrap">
-  <div class="hh"><div><p class="kicker">Help</p><h2>Customer service</h2></div><div class="two"><a class="btn" href="tel:+61422457912">Call 0422 457 912</a><a class="btn line" href="sms:+61422457912">Text 0422 457 912</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/61422457912?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20my%20car.">WhatsApp us</a></div></div>
+  <div class="hh"><div><h2>Customer service</h2></div><div class="two"><a class="btn" href="tel:+61422457912">Call 0422 457 912</a><a class="btn line" href="sms:+61422457912">Text 0422 457 912</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/61422457912?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20my%20car.">WhatsApp us</a></div></div>
   <p class="now" data-now></p>
   <h3 class="hw">How a repair works</h3>
   <ol class="how">

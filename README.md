@@ -19,6 +19,7 @@ assets/fonts/       Instrument Serif, Pinyon Script, Manrope
 assets/images/
   hero/             spray booth and the car at each repair stage (d = desktop, m = mobile, s = still photos)
   services/         one photo per service
+  colours/          the finished car in each paint colour
   work/             before and after photos
   quote/            car outline for "Where is the damage?"
   map/              map pictures, from Australia down to the street
@@ -41,18 +42,17 @@ Upload the whole folder to any static host, such as Netlify, Vercel, Cloudflare 
 
 ## Before launch: what the client needs to confirm or supply
 
-1. **Domain.** The pages use `https://www.stylebodyrepairs.com.au/` as the address. If the real domain is different, change it in `index.html` (canonical and og tags), `privacy.html`, `robots.txt` and `sitemap.xml`.
+1. **Domain.** The pages use `https://style-body-repairs.vercel.app/` as the address. When the client's domain is ready, replace it in `index.html`, `privacy.html`, `robots.txt` and `sitemap.xml`.
 2. **Quote form delivery.** At the moment the form builds a text or WhatsApp message that the customer sends from their own phone. To get quotes with photos straight to the shop's email:
    - Sign up with a form service that accepts file uploads, such as Formspree or Basin.
-   - Paste its address into `SEND_TO` in `js/main.js` (line 93), for example `const SEND_TO = 'https://formspree.io/f/abcd1234';`.
+   - Paste its address into `SEND_TO` in `js/main.js` (line 94), for example `const SEND_TO = 'https://formspree.io/f/abcd1234';`.
    - Send a test quote with photos.
-3. **More before and after jobs.** Right now only the front bumper job has photos.
-   - Put each new pair of photos in `assets/images/work/`.
-   - Fill in the empty entries in `shotsBA` in `js/main.js` (line 180).
-   - The "Dented door" and "Paint job" buttons stay hidden until their photos are there, so rename the buttons in `index.html` if the real jobs are different.
-4. **Review quotes.** The five reviews are summaries. To show a customer's own words, add `quote: '...'` to that review in `js/main.js` (line 189). The card label then changes to "Google review" by itself. Use only real wording, with the customer's permission.
+3. **More before and after jobs.** Two jobs are in: the silver car's doors and the yellow Nissan's bumper.
+   - Put each new pair of photos in `assets/images/work/`, about twice as wide as they are tall.
+   - Add a line to `shotsBA` in `js/main.js` (line 190) and a button with the job's name in the `#jobs` list in `index.html`, in the same order.
+4. **Review quotes.** The five reviews are summaries. To show a customer's own words, add `quote: '...'` to that review in `js/main.js` (line 199). The card label then changes to "Google review" by itself. Use only real wording, with the customer's permission.
 5. **Google numbers.** The 5.0 rating, 308 reviews and 304 five-star figures are from December 2026. Update them in `index.html` when they change.
-6. **Opening hours.** These are in `index.html` (the hours list and the `openingHoursSpecification` near the top) and in `js/main.js` (line 223, in minutes from midnight).
+6. **Opening hours.** These are in `index.html` (the hours list and the `openingHoursSpecification` near the top) and in `js/main.js` (line 233, in minutes from midnight).
 7. **Privacy page.** It's a plain-English draft. Have the owner check that it matches how they actually handle customer details.
 
 ## Credits

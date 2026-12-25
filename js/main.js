@@ -12,9 +12,13 @@ const links = [...menu.querySelectorAll('a')], secs = links.map(a => $(a.hash.sl
 const track = $('track'), head = $('head'), facts = $('facts'), rail = $('rail'), steps = [...$('steps').children], ticks = [...rail.children];
 const progress = () => { const r = track.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight * 1.9)); };
 const from = [.13, .27, .46, .59, .80];
-const svc = $('svc'), rows = [...svc.children]; svc.classList.add('lit');
+const svc = $('svc'), rows = [...svc.children];
+/* services: point at or tap a name to open it and change the picture */
+const openSvc = i => { if (rows[i].classList.contains('on')) return; rows.forEach((x, k) => { x.classList.toggle('on', k === i); x.querySelector('button').setAttribute('aria-expanded', k === i); });
+  const shot = [...$('frame').children], old = shot.find(m => m.classList.contains('on')); shot.forEach(m => m.classList.remove('was')); old.classList.replace('on', 'was'); shot[i].classList.add('on'); };
+rows.forEach((x, i) => { const b = x.querySelector('button'); let wait; b.onclick = () => openSvc(i); if (matchMedia('(hover:hover) and (min-width:901px)').matches) { b.onmouseenter = () => { wait = setTimeout(() => openSvc(i), 90); }; b.onmouseleave = () => clearTimeout(wait); } });
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let due = 0, lit = null, now = -2;
+let due = 0, now = -2;
 const paint = () => {
   due = 0;
   if (root.classList.contains('live')) {
@@ -23,9 +27,6 @@ const paint = () => {
     let i = -1; from.forEach((a, k) => { if (p >= a) i = k; });
     if (i !== now) { now = i; steps.forEach((s, k) => s.classList.toggle('on', k === i)); ticks.forEach((t, k) => t.classList.toggle('on', k <= i)); rail.classList.toggle('on', i >= 0); }
   } else for (const el of [head, facts]) el.removeAttribute('style');
-  const mid = innerHeight * .55; let best = rows[0], d = 1e9;
-  for (const r of rows) { const b = r.getBoundingClientRect(), x = Math.abs((b.top + b.bottom) / 2 - mid); if (x < d) { d = x; best = r; } }
-  if (best !== lit) { lit?.classList.remove('on'); lit = best; best.classList.add('on'); const shot = $('frame').children, old = $('frame').querySelector('.on'), nu = shot[rows.indexOf(best)]; if (old !== nu) { for (const m of shot) m.classList.remove('was'); old.classList.replace('on', 'was'); nu.classList.add('on'); } }
   let cur = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = k; });
   links.forEach((a, k) => k === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 };
@@ -101,7 +102,7 @@ const send = async () => {
     try { const r = await fetch(SEND_TO, { method: 'POST', body: d, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error(r.status);
       form.reset(); shots.forEach(s => URL.revokeObjectURL(s.url)); shots = []; show(); box('Your photos were sent', 'Thanks. We have your details and will be in touch.'); }
     catch { box('That didn’t send', 'Please try again, or call or text 0422 457 912.'); }
-    btn.disabled = false; btn.textContent = 'Send photos for a quote'; return;
+    btn.disabled = false; btn.textContent = 'Send for a quote'; return;
   }
   const msg = `Hi, I'd like a quote.\nName: ${get('name')}\nMobile: ${get('mobile')}\nEmail: ${get('email')}\nCar: ${get('year')} ${get('make')} ${get('model')}\n${picked('damage') ? `Damage: ${picked('damage')}\n` : ''}${picked('drive') ? `Can drive it: ${picked('drive')}\n` : ''}${picked('claim') ? `Insurance claim: ${picked('claim')}\n` : ''}What happened: ${get('what')}`;
   box('One more step: send the message', `Your message to 0422 457 912 is ready. Open it, attach ${n > 1 ? 'your ' + n + ' photos' : 'your photo' + (n ? '' : 's')} and press send.`);
@@ -113,10 +114,19 @@ const send = async () => {
 };
 form.onsubmit = e => {
   e.preventDefault();
+  if (step < 3) return next();
   const bad = Object.keys(checks).filter(k => !say(k, checks[k](val(k))));
-  if (bad.length) { done.hidden = true; $(spotOf[bad[0]] || 'f-' + bad[0]).focus(); return; }
+  if (bad.length) { done.hidden = true; goStep(parts.findIndex(p => p.includes(bad[0]))); $(spotOf[bad[0]] || 'f-' + bad[0]).focus(); return; }
   send();
 };
+/* the form shows one step at a time. "parts" lists what each step has to have before Next works */
+const parts = [['name', 'mobile', 'email'], ['make', 'model', 'year'], ['damage', 'drive', 'claim'], ['what']], grps = [...form.querySelectorAll('.grp')], bars = [...$('q-steps').children], sendBtn = form.querySelector('.send');
+let step = 0;
+const goStep = (i, move) => { step = i; grps.forEach((g, k) => { g.hidden = k !== i; }); bars.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('ok', k < i); });
+  $('q-back').hidden = i === 0; $('q-next').hidden = i === 3; sendBtn.hidden = i !== 3; done.hidden = true;
+  if (!move) return; grps[i].querySelector('.grp-t').focus({ preventScroll: true }); const top = form.getBoundingClientRect().top; if (top < 70 || top > innerHeight * .6) scrollBy({ top: top - 88, behavior: calm ? 'auto' : 'smooth' }); };
+const next = () => { const bad = parts[step].filter(k => !say(k, checks[k](val(k)))); if (bad.length) return $(spotOf[bad[0]] || 'f-' + bad[0]).focus(); goStep(step + 1, true); };
+$('q-next').onclick = next; $('q-back').onclick = () => goStep(step - 1, true); goStep(0);
 
 /* car search: type a letter and see every make and model that starts with it */
 { let cars = null; const need = () => cars ? Promise.resolve() : import('./cars.js').then(m => { cars = m.default; }).catch(() => { cars = {}; });
@@ -177,12 +187,12 @@ slide.addEventListener('keydown', hold2);
 if (!calm) { set(96); new IntersectionObserver((l, o) => { if (l.some(e => e.isIntersecting)) { o.disconnect(); setTimeout(() => { if (!drag) slideTo([96, 10, 50], 3200); }, 500); } }, { threshold: .5 }).observe(ba); }
 ba.addEventListener('pointerdown', e => { hold2(); drag = true; at(e); }); addEventListener('pointermove', e => drag && at(e)); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) settle(); drag = false; });
 /* photos for each job button. Add file names here. A job with no photos stays hidden */
-const shotsBA = [{ before: 'assets/images/work/job1-before.webp', after: 'assets/images/work/job1-after.webp', what: 'yellow Nissan front bumper' }, { before: '', after: '' }, { before: '', after: '' }];
+const shotsBA = [{ before: 'assets/images/work/job1-before.webp', after: 'assets/images/work/job1-after.webp', what: 'yellow Nissan front bumper' }, { before: 'assets/images/work/job2-before.webp', after: 'assets/images/work/job2-after.webp', what: 'silver car with scratched doors' }];
 const jobs = [...$('jobs').children], pick = i => {
   ba.classList.toggle('has', !!(shotsBA[i].before && shotsBA[i].after));
   for (const [k, box] of [['after', '.aft'], ['before', '.bef']]) { const d = ba.querySelector(box); d.querySelector('img')?.remove(); if (shotsBA[i][k]) { const im = new Image(); im.src = shotsBA[i][k]; im.alt = (k === 'after' ? 'After the repair: ' : 'Before the repair: ') + (shotsBA[i].what || 'customer car'); d.append(im); } }
   jobs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
-jobs.forEach((b, i) => b.onclick = () => pick(i)); pick(0);
+jobs.forEach((b, i) => b.onclick = () => { pick(i); hold2(); if (!calm) slideTo([+slide.value, 92, 50], 1500); }); pick(0);
 jobs.forEach((b, i) => b.hidden = !shotsBA[i].before); $('jobs').hidden = jobs.filter(b => !b.hidden).length < 2;
 
 /* reviews. "short" is our summary of a real review. "quote" is the reviewer's own words */
@@ -208,12 +218,12 @@ const cards = [...reel.children], spotX = i => cards[i].offsetLeft - (reel.clien
 const where = () => cards.reduce((b, c, i) => Math.abs(spotX(i) - reel.scrollLeft) < Math.abs(spotX(b) - reel.scrollLeft) ? i : b, 0);
 const goTo = i => { spot = (i + reviews.length) % reviews.length; reel.scrollTo({ left: spotX(spot), behavior: calm ? 'auto' : 'smooth' }); mark(); };
 const mark = () => { $('r-at').textContent = `${spot + 1} of ${reviews.length}`; cards.forEach((c, i) => c.classList.toggle('on', i === spot)); };
-let timer = 0; const beat = () => { clearInterval(timer); timer = setInterval(() => { if (on && !held && seen && !document.hidden) goTo(spot + 1); }, 1500); };
+let timer = 0; const beat = () => { clearInterval(timer); timer = setInterval(() => { if (on && !held && seen && !document.hidden) goTo(spot + 1); }, 1500); }; /* one review every 1.5 seconds */
 $('r-prev').onclick = () => { goTo(spot - 1); beat(); }; $('r-next').onclick = () => { goTo(spot + 1); beat(); };
 reel.addEventListener('scroll', () => { clearTimeout(reel.t); reel.t = setTimeout(() => { spot = where(); mark(); }, 140); }, { passive: true });
 reel.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); goTo(spot + d); beat(); } });
 const hold = v => () => { held = v; beat(); };
-reel.addEventListener('mouseenter', hold(true)); reel.addEventListener('mouseleave', hold(false)); reel.addEventListener('focusin', hold(true)); reel.addEventListener('focusout', hold(false));
+reel.querySelectorAll('a').forEach(l => { l.addEventListener('mouseenter', hold(true)); l.addEventListener('mouseleave', hold(false)); }); reel.addEventListener('focusin', hold(true)); reel.addEventListener('focusout', hold(false));
 reel.addEventListener('touchstart', hold(true), { passive: true }); for (const t of ['touchend', 'touchcancel']) reel.addEventListener(t, () => setTimeout(hold(false), 3000), { passive: true });
 new IntersectionObserver(e => { seen = e[0].isIntersecting; beat(); }, { threshold: .4 }).observe(reel);
 addEventListener('resize', () => { reel.scrollLeft = spotX(spot); });
@@ -280,10 +290,16 @@ mark(); beat();
 
 }
 
-/* quote form: the step chips follow the part of the form you are in, and tick off finished parts */
-{ const form = document.getElementById('form'), chips = [...document.querySelectorAll('.q-steps li')], grps = [...form.querySelectorAll('.grp')];
-  const filled = g => [...g.querySelectorAll('input[required],textarea[required],select[required]')].every(e => e.value.trim()) && [...new Set([...g.querySelectorAll('input[type=checkbox],input[type=radio]')].map(e => e.name))].every(n => g.querySelector(`[name="${n}"]:checked`));
-  const mark = at => grps.forEach((g, i) => { chips[i].classList.toggle('on', i === at); chips[i].classList.toggle('ok', i !== at && i < 3 && filled(g)); });
-  let at = 0; form.addEventListener('focusin', e => { const g = e.target.closest('.grp'); if (g) { at = grps.indexOf(g); mark(at); } });
-  for (const t of ['input', 'change', 'reset']) form.addEventListener(t, () => setTimeout(() => mark(at)));
+/* booth: tap a colour and fresh paint sweeps along the car. The colour pictures cover only the car, so they are small */
+{ const booth = document.getElementById('booth'), coat = document.getElementById('coat'), dots = [...document.querySelectorAll('#paints button')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const W = 2000, H = 960, B = [.16, .44, .86, 1], made = {}; let run = 0, now = 'red', touched = false;
+  const place = im => { const w = booth.clientWidth, h = booth.clientHeight, k = Math.max(w / W, h / H), X = (w - W * k) / 2, Y = h - H * k; Object.assign(im.style, { left: X + B[0] * W * k + 'px', top: Y + B[1] * H * k + 'px', width: (B[2] - B[0]) * W * k + 'px', height: (B[3] - B[1]) * H * k + 'px' }); };
+  const get = c => made[c] ??= new Promise((ok, no) => { const im = new Image(); im.alt = ''; im.onload = () => ok(im); im.onerror = () => { delete made[c]; no(); }; im.src = `assets/images/colours/${c}.webp`; });
+  const spray = async c => { if (c === now) return; const id = ++run; now = c; dots.forEach(d => d.setAttribute('aria-pressed', d.dataset.c === c)); let im; try { im = (await get(c)).cloneNode(); } catch { return; } if (id !== run) return;
+    place(im); const old = [...coat.children], done = () => { im.classList.remove('go'); old.forEach(o => o.remove()); }; if (calm) { coat.append(im); return done(); }
+    im.style.setProperty('--p', '-13%'); im.classList.add('go'); coat.append(im); let t0; const f = t => { if (id !== run && !im.isConnected) return; t0 ??= t; const k = Math.min(1, (t - t0) / 1300), e = k * k * (3 - 2 * k); im.style.setProperty('--p', -13 + 113 * e + '%'); k < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); };
+  dots.forEach(d => d.onclick = () => { touched = true; spray(d.dataset.c); });
+  new ResizeObserver(() => [...coat.children].forEach(place)).observe(booth);
+  new IntersectionObserver((l, o) => { if (!l.some(e => e.isIntersecting)) return; o.disconnect(); dots.forEach((d, i) => setTimeout(() => get(d.dataset.c).catch(() => {}), i * 120)); }, { rootMargin: '700px' }).observe(booth);
+  if (!calm) new IntersectionObserver((l, o) => { if (!l.some(e => e.isIntersecting)) return; o.disconnect(); setTimeout(() => { if (!touched) spray('blue'); }, 900); }, { threshold: .6 }).observe(booth);
 }
